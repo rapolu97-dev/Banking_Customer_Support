@@ -1,15 +1,8 @@
----
-title: AllaboutRealTimeDeployment
-emoji: 🏃
-colorFrom: blue
-colorTo: pink
-sdk: gradio
-sdk_version: 6.34.0
-python_version: '3.12'
-app_file: app.py
-pinned: false
-license: mit
-short_description: AI model deployment
----
+1.I have used Webscrapping (used help from chatgpt) to get the FAQs from ICICI Bank website and saved it into a .csv file. 
 
-Check out the configuration reference at https://huggingface.co/docs/hub/spaces-config-reference
+2.Read the .csv file and stored the question (Embedded) and answers (metadata) to ChromaDB.
+
+3.Queried the ChromaDB for 2 results and passed it to the LLM along with the prompt, Query and Context to generate the answer.
+
+
+
