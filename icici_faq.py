@@ -5,6 +5,7 @@ from groq import Groq
 from dotenv import load_dotenv
 import os
 from chromadb.utils import embedding_functions
+import streamlit as st
 
 load_dotenv()
 
@@ -13,7 +14,9 @@ print(file_path)
 
 faq_name="faqs_collection"
 
-client = Groq()
+client = Groq(
+    api_key=st.secrets("GROQ_API_KEY")
+)
 
 ef = embedding_functions.SentenceTransformerEmbeddingFunction(
      model_name="sentence-transformers/all-MiniLM-L6-v2"
@@ -83,7 +86,7 @@ def get_answers(context, query):
             }
         ],
         # Llama 3.3 70B is great for reasoning over context; use llama-3.1-8b-instant for speed
-        model=os.environ["GROQ_MODEL"],
+        model=st.secrets["GROQ_MODEL"],
         temperature=0.0,  # Set to 0 to keep answers strictly factual to the context
     )
     print("Generating the response in complete")
