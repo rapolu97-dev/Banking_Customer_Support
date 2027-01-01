@@ -1,5 +1,7 @@
 streamlit
-chromadb
 groq
-pandas
-sentence_transformers
+sentence-transformers
+langchain
+langchain-community
+faiss-cpu
+python-dotenv
