@@ -15,7 +15,7 @@ print(file_path)
 faq_name="faqs_collection"
 
 client = Groq(
-    api_key=st.secrets("GROQ_API_KEY")
+    api_key=st.secrets["GROQ_API_KEY"]
 )
 
 ef = embedding_functions.SentenceTransformerEmbeddingFunction(
